@@ -1,0 +1,21 @@
+{
+  "split_by": "repetition (rerepetition), same for every movement",
+  "train": [
+    1,
+    3,
+    6,
+    8,
+    10
+  ],
+  "validation": [
+    4,
+    9
+  ],
+  "test": [
+    2,
+    5,
+    7
+  ],
+  "source_test": "Atzori et al. 2014, Sci Data 1:140053, DB1 test repetitions 2, 5, 7",
+  "source_validation": "our choice, taken out of the paper's training repetitions"
+}
