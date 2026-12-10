@@ -62,6 +62,12 @@ def cv_score(gs):
     return gs.cv_results_["mean_test_score"][gs.best_index_]
 
 
+def cv_se(gs):
+    """Standard error of the mean CV score of the selected setting."""
+    n_folds = sum(k.startswith("split") and k.endswith("_test_score") for k in gs.cv_results_)
+    return gs.cv_results_["std_test_score"][gs.best_index_] / np.sqrt(n_folds)
+
+
 def majority_vote(y, pred, trial):
     """One prediction per trial: the most frequent window prediction."""
     ids = np.unique(trial)

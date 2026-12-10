@@ -1,6 +1,6 @@
 {
   "model": "StandardScaler + SVC(class_weight='balanced')",
-  "cv": "leave-one-repetition-out on training repetitions 1, 3, 6, 8, 10",
+  "cv": "one fold per training repetition (1, 3, 6, 8, 10)",
   "metric": "balanced accuracy",
   "models": {
     "all 70 features": {
@@ -57,7 +57,7 @@
       }
     }
   },
-  "chosen_on_validation": "all 70 features",
+  "chosen_model": "MI selection",
   "selected_features": [
     "MAV_ch1",
     "MAV_ch2",
