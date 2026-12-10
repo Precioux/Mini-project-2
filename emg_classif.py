@@ -18,15 +18,6 @@ SVM_GRID = [
 ]
 
 
-def load_split(path="outputs/features.npz"):
-    """Raw (unscaled) features, labels, repetition and trial ids for each set."""
-    d = np.load(path, allow_pickle=True)
-    out = {"feature_names": d["feature_names"]}
-    for s in ("train", "val", "test"):
-        out[s] = dict(X=d[f"X_{s}_raw"], y=d[f"y_{s}"], rep=d[f"rep_{s}"], trial=d[f"trial_{s}"])
-    return out
-
-
 def mi_score(X, y):
     return mutual_info_classif(X, y, random_state=RANDOM_STATE)
 
@@ -42,17 +33,19 @@ def make_pipeline(reduction=None, **svc_params):
     return Pipeline(steps)
 
 
-def one_se_refit(dim_param):
-    """Select the smallest number of dimensions whose mean CV score is within one
-    standard error of the best score (one-standard-error rule)."""
+def one_se_refit(param, order=None):
+    """One-standard-error rule: among the settings whose mean CV score is within one
+    standard error of the best, keep the simplest value of `param` (smallest number,
+    or first in `order`), then the best mean score."""
     def rule(cv_results):
         mean = np.asarray(cv_results["mean_test_score"])
         n_folds = sum(k.startswith("split") and k.endswith("_test_score") for k in cv_results)
         se = np.asarray(cv_results["std_test_score"]) / np.sqrt(n_folds)
         best = np.argmax(mean)
-        dims = np.asarray(cv_results[f"param_{dim_param}"], dtype=float)
+        values = cv_results[f"param_{param}"]
+        rank = np.array([order.index(v) if order else float(v) for v in values])
         ok = mean >= mean[best] - se[best]
-        candidates = np.flatnonzero(ok & (dims == dims[ok].min()))
+        candidates = np.flatnonzero(ok & (rank == rank[ok].min()))
         return int(candidates[np.argmax(mean[candidates])])
     return rule
 
@@ -60,7 +53,7 @@ def one_se_refit(dim_param):
 def grid_search(pipe, grid, X, y, groups, refit=True, scoring="balanced_accuracy"):
     """Grid search with leave-one-group-out cross-validation."""
     gs = GridSearchCV(pipe, grid, scoring=scoring, cv=LeaveOneGroupOut(),
-                      refit=refit, return_train_score=True, n_jobs=-1)
+                      refit=refit, n_jobs=-1)
     return gs.fit(X, y, groups=groups)
 
 
