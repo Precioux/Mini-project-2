@@ -5,62 +5,59 @@
   "models": {
     "all 70 features": {
       "params": {
-        "C": 100.0,
-        "gamma": 0.01,
-        "kernel": "rbf"
+        "C": 0.1,
+        "kernel": "linear"
       },
-      "cv": 0.6542,
+      "cv": 0.6476,
       "validation": {
-        "balanced_accuracy": 0.75,
-        "macro_f1": 0.745,
-        "trial_accuracy": 0.958
+        "balanced_accuracy": 0.746,
+        "macro_f1": 0.741,
+        "trial_accuracy": 1.0
       },
       "test": {
-        "balanced_accuracy": 0.752,
-        "macro_f1": 0.752,
-        "trial_accuracy": 0.972
+        "balanced_accuracy": 0.747,
+        "macro_f1": 0.745,
+        "trial_accuracy": 1.0
       }
     },
     "MI selection": {
       "params": {
         "k": 20.0,
-        "C": 10.0,
-        "gamma": 0.1,
-        "kernel": "rbf"
+        "C": 1.0,
+        "kernel": "linear"
       },
-      "cv": 0.6879,
+      "cv": 0.6516,
       "validation": {
-        "balanced_accuracy": 0.761,
-        "macro_f1": 0.756,
-        "trial_accuracy": 1.0
+        "balanced_accuracy": 0.729,
+        "macro_f1": 0.724,
+        "trial_accuracy": 0.958
       },
       "test": {
-        "balanced_accuracy": 0.768,
-        "macro_f1": 0.766,
+        "balanced_accuracy": 0.747,
+        "macro_f1": 0.745,
         "trial_accuracy": 0.972
       }
     },
     "PCA": {
       "params": {
-        "n_components": 30.0,
-        "C": 1.0,
-        "gamma": 0.01,
-        "kernel": "rbf"
+        "n_components": 40.0,
+        "C": 0.1,
+        "kernel": "linear"
       },
-      "cv": 0.6284,
+      "cv": 0.6266,
       "validation": {
-        "balanced_accuracy": 0.723,
-        "macro_f1": 0.72,
+        "balanced_accuracy": 0.721,
+        "macro_f1": 0.717,
         "trial_accuracy": 0.958
       },
       "test": {
-        "balanced_accuracy": 0.713,
-        "macro_f1": 0.713,
-        "trial_accuracy": 0.972
+        "balanced_accuracy": 0.728,
+        "macro_f1": 0.725,
+        "trial_accuracy": 1.0
       }
     }
   },
-  "chosen_on_validation": "MI selection",
+  "chosen_on_validation": "all 70 features",
   "selected_features": [
     "MAV_ch1",
     "MAV_ch2",
