@@ -1,0 +1,98 @@
+{
+  "model": "one SVR per joint: StandardScaler + SVR(epsilon=0.1), standardized target",
+  "window_ms": 200.0,
+  "step_ms": 50.0,
+  "features": [
+    "MAV",
+    "RMS",
+    "WL",
+    "ZC",
+    "SSC",
+    "MOB"
+  ],
+  "cv": "leave-one-repetition-out on training repetitions [1, 3, 6, 8, 10]",
+  "joints": {
+    "3 thumb IP": {
+      "params": {
+        "C": 1,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      },
+      "cv_r2": 0.652,
+      "validation": {
+        "r2": 0.739,
+        "rmse_deg": 8.48
+      },
+      "test": {
+        "r2": 0.78,
+        "rmse_deg": 8.11
+      }
+    },
+    "6 index PIP": {
+      "params": {
+        "C": 10,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      },
+      "cv_r2": 0.711,
+      "validation": {
+        "r2": 0.738,
+        "rmse_deg": 13.58
+      },
+      "test": {
+        "r2": 0.782,
+        "rmse_deg": 11.92
+      }
+    },
+    "8 middle PIP": {
+      "params": {
+        "C": 1,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      },
+      "cv_r2": 0.728,
+      "validation": {
+        "r2": 0.808,
+        "rmse_deg": 17.53
+      },
+      "test": {
+        "r2": 0.835,
+        "rmse_deg": 16.15
+      }
+    },
+    "11 ring PIP": {
+      "params": {
+        "C": 1,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      },
+      "cv_r2": 0.739,
+      "validation": {
+        "r2": 0.821,
+        "rmse_deg": 15.63
+      },
+      "test": {
+        "r2": 0.833,
+        "rmse_deg": 14.7
+      }
+    },
+    "14 little PIP": {
+      "params": {
+        "C": 100,
+        "gamma": 0.001,
+        "kernel": "rbf"
+      },
+      "cv_r2": 0.779,
+      "validation": {
+        "r2": 0.843,
+        "rmse_deg": 15.62
+      },
+      "test": {
+        "r2": 0.827,
+        "rmse_deg": 15.45
+      }
+    }
+  },
+  "mean_test_r2": 0.812,
+  "mean_test_rmse_deg": 13.27
+}
