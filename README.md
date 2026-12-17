@@ -34,9 +34,10 @@ three parts:
 ⚠️ **Note:**
 > `db8/S1_E1_A1.mat` is not included in the repository (1 GB, above GitHub's file size
 > limit). Download it from the DB8 page and place it at `db8/S1_E1_A1.mat`. Expected
-> size: 1,000,769,862 bytes. The DB1 files of subject 2 are tracked in `s2/`.
-> The DB1 files of the 27 subjects used in Part 2 are not included either: download them
-> from the DB1 page and place them at `db1/s1/S1_A1_E1.mat` … `db1/s27/S27_A1_E1.mat`.
+> size: 1,000,769,862 bytes.
+> The DB1 files are not included either: download them from the DB1 page and place
+> subject 2 at `s2/S2_A1_E1.mat` (Part 1) and the 27 subjects at
+> `db1/s1/S1_A1_E1.mat` … `db1/s27/S27_A1_E1.mat` (Part 2).
 
 ## Project structure
 
@@ -47,7 +48,7 @@ three parts:
 ├── emg_classif.py            <- Shared functions: SVM pipeline, leave-one-repetition-out grid search, one-SE rule, evaluation
 ├── requirements.txt          <- Python dependencies (versions used for the committed results)
 │
-├── s2                        <- NinaPro DB1, subject 2 (tracked)
+├── s2                        <- NinaPro DB1, subject 2 (not tracked, see above)
 ├── db1                       <- NinaPro DB1, 27 subjects (not tracked, see above)
 ├── db8                       <- NinaPro DB8, subject 1 (not tracked, see above)
 │
@@ -60,7 +61,7 @@ three parts:
 │   ├── part2_q5_random_test.json     <- Part 2, Q5: random test subject (1250 trainings)
 │   └── part3_svr_results.json        <- Part 3 scores and selected hyperparameters
 │
-└── figures                   <- Figures saved by the notebooks (q*: Part 1, p2_*: Part 2, p3_*: Part 3)
+└── figures                   <- Figures saved by the notebooks when they run (not tracked; q*: Part 1, p2_*: Part 2, p3_*: Part 3)
 ```
 
 ## Methods
@@ -166,8 +167,9 @@ packages. The packages and the exact versions used are listed in `requirements.t
    ```bash
    pip install -r requirements.txt
    ```
-2. **Get the data files** (see the note in [Dataset](#dataset)): `db8/S1_E1_A1.mat` for
-   Part 3, and `db1/s{n}/S{n}_A1_E1.mat` (27 subjects) for Part 2.
+2. **Get the data files** (see the note in [Dataset](#dataset)): `s2/S2_A1_E1.mat` for
+   Part 1, `db1/s{n}/S{n}_A1_E1.mat` (27 subjects) for Part 2, and `db8/S1_E1_A1.mat`
+   for Part 3.
 3. **Run the notebooks from the repository root**, "Run All" each time:
    `part1.ipynb` → `part2.ipynb` → `part3.ipynb`.
    `part3.ipynb` reads `outputs/split.json`, which is tracked; `part1.ipynb` only needs
