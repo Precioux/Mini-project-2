@@ -6,3 +6,4 @@ db1/
 .ipynb_checkpoints/
 s2/
 figures/
+.DS_Store
